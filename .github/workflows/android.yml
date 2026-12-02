@@ -1,11 +1,5 @@
 
-# =====================================
-# ÖNER TEKNİK SERVİS
-# ANDROID BUILD SYSTEM
-# Professional Service Application
-# =====================================
-
-name: ÖNER TEKNİK SERVİS - Android CI
+name: Oner Teknik Servis Android CI
 
 on:
   push:
@@ -15,22 +9,36 @@ on:
 
 jobs:
   build:
-    name: ÖNER TEKNİK SERVİS APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout ÖNER TEKNİK SERVİS
+      - name: Projeyi indir
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
+      - name: Java 17 kur
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
 
-      - name: Grant execute permission
-        run: chmod +x gradlew
+      - name: Gradle kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
 
-      - name: Build Android APK
-        run: ./gradlew assembleDebug
+      - name: ZIP projesini aç
+        run: |
+          mkdir -p proje
+          unzip -o "Oner_Teknik_Servis 3.zip" -d proje
+          find proje -name settings.gradle
+
+      - name: APK oluştur
+        run: |
+          PROJE=$(dirname "$(find proje -name settings.gradle | head -n 1)")
+          gradle -p "$PROJE" assembleDebug
+
+      - name: APK dosyasını sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: Oner-Teknik-Servis-APK
+          path: proje/**/build/outputs/apk/debug/*.apk
