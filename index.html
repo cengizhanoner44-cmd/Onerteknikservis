@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b5122b">
+<title>Öner Teknik Servis</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--red:#b5122b;--red2:#d21d38;--bg:#f2f4f7;--ink:#20242a;--muted:#68717c;--line:#e0e4e8;--white:#fff;--green:#16834b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(125deg,#a90d27,#d21d38);color:#fff;padding:20px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #0002}
+.brand{display:flex;align-items:center;gap:12px}.logo{border:2px solid #fff;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:30px;font-weight:800}
+h1{font-size:20px;margin:0;font-weight:800}.sub{font-size:11px;letter-spacing:2px;opacity:.9;margin-top:2px}
+nav{display:flex;gap:8px;overflow:auto;margin-top:15px;padding-bottom:2px}nav button{white-space:nowrap;border:1px solid #ffffff70;background:#ffffff12;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}nav button.active{background:#fff;color:var(--red)}
+main{max-width:1100px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 8px #152b4008}
+.card small{display:block;color:var(--muted)}.card strong{display:block;font-size:25px;margin-top:4px;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:11px;padding:12px 15px;background:var(--red);color:white;font-weight:750}.btn.secondary{background:#edf1f4;color:#303943}.btn.green{background:var(--green)}
+h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:750;color:#4f5964}input,select,textarea{width:100%;margin-top:5px;border:1px solid #d5dbe1;border-radius:9px;padding:11px;background:#fff;font:inherit;color:var(--ink)}textarea{min-height:76px;resize:vertical}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{flex:1;min-width:130px;margin:0}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#f7f8fa;color:#59636e;position:sticky;top:0}
+.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#fce8ec;color:#a20d26;font-size:11px;font-weight:800}
+.rowbtn{border:0;border-radius:7px;padding:7px 9px;margin:2px;background:#edf1f4;font-weight:700}.rowbtn.del{color:#b5122b}.empty{text-align:center;color:var(--muted);padding:26px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.money{font-variant-numeric:tabular-nums}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){main{padding:11px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:13px}.card strong{font-size:22px}}
+@media print{header,nav,.no-print,.actions,.toolbar{display:none!important}body{background:#fff}.page{display:none!important}#services.page{display:block!important}main{padding:0}.panel{border:0;box-shadow:none}}
+
+/* 3 saniyelik marka açılışı */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:radial-gradient(circle at 50% 42%,#3a1018 0%,#13080c 48%,#050507 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;border:2px solid #e21c3b;box-shadow:0 0 16px #f0183e, inset 0 0 22px #e21c3b55;position:relative;animation:ringPulse 1.1s ease-in-out infinite alternate}
+.splash-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid #ffffff75;box-shadow:0 0 24px #fff7}
+.splash-emblem{font-family:Georgia,serif;font-size:118px;font-weight:900;line-height:1;color:#e8e8e8;background:linear-gradient(110deg,#777 0%,#fff 22%,#aaa 42%,#fff 58%,#777 82%,#eee 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 5px 18px #ff173c88;animation:emblemTurn 1.5s ease-in-out infinite alternate}
+.splash-title{font-size:clamp(19px,4vw,28px);font-weight:900;letter-spacing:3px;text-align:center;text-shadow:0 0 16px #ed1739}
+.splash-sub{font-size:11px;letter-spacing:3px;color:#e7b8c0;text-align:center}
+.splash-line{width:150px;height:3px;background:#ffffff25;border-radius:5px;overflow:hidden;margin-top:5px}
+.splash-line:after{content:"";display:block;height:100%;width:40%;background:#ed1b3b;box-shadow:0 0 12px #ed1b3b;animation:loading 9.5s linear forwards}
+@keyframes emblemTurn{0%{transform:perspective(500px) rotateY(-32deg) scale(.92)}50%{transform:perspective(500px) rotateY(0) scale(1.06)}100%{transform:perspective(500px) rotateY(32deg) scale(.98)}}
+@keyframes ringPulse{from{transform:scale(.96);box-shadow:0 0 10px #f0183e,inset 0 0 14px #e21c3b55}to{transform:scale(1.04);box-shadow:0 0 28px #f0183e,inset 0 0 30px #e21c3b88}}
+@keyframes loading{from{width:0}to{width:100%}}
+@media(max-width:420px){.splash-ring{width:160px;height:160px}.splash-emblem{font-size:98px}}
+</style>
+</head>
+<body>
+<div id="splash" aria-label="Öner Teknik Servis açılışı">
+ <div class="splash-ring"><div class="splash-emblem">Ö</div></div>
+ <div class="splash-title">ÖNER TEKNİK SERVİS</div>
+ <div class="splash-sub">ÖRTÜLÜ · GAZALTI · EL ALETLERİ</div>
+ <div class="splash-line"></div>
+</div>
+<header>
+ <div class="brand"><div class="logo">Ö</div><div><h1>ÖNER TEKNİK SERVİS</h1><div class="sub">ÖRTÜLÜ · GAZALTI · EL ALETLERİ</div></div></div>
+ <nav class="no-print">
+  <button class="active" data-page="home">Genel Bakış</button>
+  <button data-page="services">Servis Kayıtları</button>
+  <button data-page="customers">Müşteriler</button>
+  <button data-page="stock">Parça / Stok</button>
+  <button data-page="finance">Gelir-Gider</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="cards">
+  <div class="card"><small>Toplam servis kaydı</small><strong id="statTotal">0</strong></div>
+  <div class="card"><small>İşlem devam ediyor</small><strong id="statActive">0</strong></div>
+  <div class="card"><small>Teslime hazır / teslim</small><strong id="statDone">0</strong></div>
+  <div class="card"><small>Toplam servis geliri</small><strong id="statIncome" class="money">₺0,00</strong></div>
+ </div>
+ <div class="actions no-print"><button class="btn" onclick="newService()">＋ Yeni cihaz kabul</button><button class="btn secondary" onclick="showPage('services')">Servis kayıtlarına git</button><button class="btn secondary" onclick="backup()">Yedek indir</button></div>
+ <div class="panel"><h2>Son servis hareketleri</h2><div id="recent" class="empty">Henüz kayıt yok.</div></div>
+ <p class="hint">Kayıtlar bu cihazın tarayıcısında saklanır. Telefon ve bilgisayar arasında otomatik eşitleme yapılmaz; düzenli yedek alın.</p>
+</section>
+<section id="services" class="page">
+ <div class="panel">
+  <h2 id="formHeading">Yeni cihaz kabul / servis fişi</h2>
+  <form id="serviceForm">
+   <input type="hidden" id="editId">
+   <div class="grid">
+    <div><label>Kabul tarihi<input id="date" type="date" required></label></div>
+    <div><label>Müşteri adı / firma<input id="customer" required list="customerOptions" placeholder="Ad soyad veya firma"></label><datalist id="customerOptions"></datalist></div>
+    <div><label>Telefon<input id="phone" type="tel" placeholder="05..."></label></div>
+    <div><label>Cihaz türü<select id="type"><option>Örtülü kaynak makinesi (MMA)</option><option>Gazaltı kaynak makinesi (MIG/MAG)</option><option>Su soğutmalı gazaltı</option><option>TIG kaynak makinesi</option><option>Plazma kesim</option><option>Avuç taşlama</option><option>Matkap</option><option>El aleti</option><option>Elektronik kart</option><option>Bobinaj</option><option>Diğer</option></select></label></div>
+    <div><label>Marka<input id="brand" placeholder="Marka"></label></div>
+    <div><label>Model / amper<input id="model" placeholder="Örn. AXU 300 / 300 A"></label></div>
+    <div><label>Seri numarası<input id="serial" placeholder="Seri no"></label></div>
+    <div><label>Aksesuar / teslim alınanlar<input id="accessories" placeholder="Kablo, torç, şase vb."></label></div>
+    <div class="field full"><label>Müşteri şikâyeti / arıza<textarea id="fault" placeholder="Müşterinin bildirdiği arıza..."></textarea></label></div>
+    <div class="field full"><label>İlk inceleme / arıza tespiti<textarea id="diagnosis" placeholder="Ölçüm ve tespitler..."></textarea></label></div>
+    <div class="field full"><label>Yapılan işlem / değişen parçalar<textarea id="work" placeholder="Tamir, değişen malzeme ve test sonucu..."></textarea></label></div>
+    <div><label>Servis durumu<select id="status"><option>Yeni kayıt</option><option>Arıza tespiti</option><option>Parça bekliyor</option><option>Tamir ediliyor</option><option>Test ediliyor</option><option>Tamamlandı</option><option>Teslime hazır</option><option>Teslim edildi</option><option>Kargoya verildi</option></select></label></div>
+    <div><label>Teknisyen<input id="technician" placeholder="Teknisyen"></label></div>
+    <div><label>Parça tutarı (₺)<input id="parts" type="number" min="0" step=".01" value="0"></label></div>
+    <div><label>İşçilik (₺)<input id="labor" type="number" min="0" step=".01" value="0"></label></div>
+    <div><label>İndirim (₺)<input id="discount" type="number" min="0" step=".01" value="0"></label></div>
+    <div><label>Alınan ödeme (₺)<input id="paid" type="number" min="0" step=".01" value="0"></label></div>
+    <div><label>Teslim tarihi<input id="delivery" type="date"></label></div>
+    <div><label>Garanti süresi (gün)<input id="warranty" type="number" min="0" value="0"></label></div>
+    <div class="field full"><label>Ek notlar<textarea id="notes" placeholder="Ek bilgiler..."></textarea></label></div>
+   </div>
+   <div class="actions"><button class="btn" type="submit">Kaydı kaydet</button><button class="btn secondary" type="button" onclick="clearForm()">Formu temizle</button></div>
+   <p class="hint">Genel toplam = parça + işçilik − indirim. Kalan tutar otomatik hesaplanır.</p>
+  </form>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h2>Servis kayıtları</h2>
+  <div class="toolbar no-print"><input id="search" placeholder="Servis no, müşteri, telefon, model veya arıza ara..." oninput="render()"><select id="statusFilter" onchange="render()"><option value="">Tüm durumlar</option><option>Yeni kayıt</option><option>Arıza tespiti</option><option>Parça bekliyor</option><option>Tamir ediliyor</option><option>Test ediliyor</option><option>Tamamlandı</option><option>Teslime hazır</option><option>Teslim edildi</option><option>Kargoya verildi</option></select></div>
+  <div class="tablewrap"><table><thead><tr><th>Servis no / tarih</th><th>Müşteri / telefon</th><th>Cihaz</th><th>Durum</th><th>Toplam / kalan</th><th class="no-print">İşlem</th></tr></thead><tbody id="serviceRows"></tbody></table></div><div id="serviceEmpty" class="empty">Henüz servis kaydı yok.</div>
+ </div>
+</section>
+<section id="customers" class="page"><div class="panel"><h2>Müşteri listesi</h2><div class="toolbar"><input id="customerSearch" placeholder="Müşteri veya telefon ara..." oninput="renderCustomers()"></div><div class="tablewrap"><table><thead><tr><th>Müşteri</th><th>Telefon</th><th>Servis sayısı</th><th>Toplam bakiye</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></section>
+<section id="stock" class="page"><div class="panel"><h2>Parça / stok takibi</h2><form id="partForm" class="grid"><div><label>Parça adı<input id="partName" required placeholder="IGBT, fan, diyot..."></label></div><div><label>Stok miktarı<input id="partQty" type="number" min="0" value="1"></label></div><div><label>Birim fiyat (₺)<input id="partPrice" type="number" min="0" step=".01" value="0"></label></div><div class="field full"><button class="btn" type="submit">Stoka ekle</button></div></form><div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Parça</th><th>Miktar</th><th>Birim fiyat</th><th>Stok değeri</th><th>İşlem</th></tr></thead><tbody id="partRows"></tbody></table></div><div id="partEmpty" class="empty">Henüz parça eklenmedi.</div></div></section>
+<section id="finance" class="page"><div class="panel"><h2>Gelir / tahsilat özeti</h2><div class="cards"><div class="card"><small>Servis toplamı</small><strong id="finTotal">₺0,00</strong></div><div class="card"><small>Tahsil edilen</small><strong id="finPaid">₺0,00</strong></div><div class="card"><small>Kalan alacak</small><strong id="finDue">₺0,00</strong></div></div><h3>Servis bazında hesap</h3><div class="tablewrap"><table><thead><tr><th>Servis no</th><th>Müşteri</th><th>Toplam</th><th>Tahsilat</th><th>Kalan</th></tr></thead><tbody id="financeRows"></tbody></table></div></div>
+ <div class="panel" style="margin-top:14px"><h2>Diğer gelir / gider kaydı</h2><form id="expenseForm" class="grid"><div><label>Tür<select id="expenseType"><option>Gider</option><option>Diğer gelir</option></select></label></div><div><label>Tarih<input id="expenseDate" type="date"></label></div><div><label>Açıklama<input id="expenseDesc" required placeholder="Kira, kargo, malzeme..."></label></div><div><label>Tutar (₺)<input id="expenseAmount" type="number" min="0" step=".01" required></label></div><div class="field full"><button class="btn" type="submit">Hareketi kaydet</button></div></form><div class="tablewrap"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Açıklama</th><th>Tutar</th><th>İşlem</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+</section>
+<div class="actions no-print"><button class="btn secondary" onclick="backup()">Yedek indir</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Yedek yükle</button><input id="restoreFile" class="hidden" type="file" accept="application/json" onchange="restore(event)"></div>
+</main>
+<script>
+const KEY='oner_teknik_servis_full_v2';
+let db=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{services:[],parts:[],expenses:[]}}catch{return {services:[],parts:[],expenses:[]}}})();
+const $=id=>document.getElementById(id);
+const fields=['date','customer','phone','type','brand','model','serial','accessories','fault','diagnosis','work','status','technician','parts','labor','discount','paid','delivery','warranty','notes'];
+const today=()=>new Date().toISOString().slice(0,10);
+const money=n=>(Number(n)||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY'});
+const total=s=>Math.max(0,(+s.parts||0)+(+s.labor||0)-(+s.discount||0));
+const due=s=>Math.max(0,total(s)-(+s.paid||0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='services')render();if(id==='customers')renderCustomers();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function clearForm(){ $('serviceForm').reset();$('editId').value='';$('date').value=today();$('parts').value='0';$('labor').value='0';$('discount').value='0';$('paid').value='0';$('warranty').value='0';$('formHeading').textContent='Yeni cihaz kabul / servis fişi';}
+function newService(){showPage('services');clearForm();$('customer').focus();$('serviceForm').scrollIntoView({behavior:'smooth',block:'start'})}
+$('serviceForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value;let s={};fields.forEach(k=>s[k]=$(k).value);s.id=id||('SRV-'+Date.now().toString().slice(-8));s.created=id?(db.services.find(x=>x.id===id)?.created||today()):today();if(id){let i=db.services.findIndex(x=>x.id===id);if(i>=0)db.services[i]=s}else db.services.unshift(s);persist();clearForm();alert('Servis kaydı kaydedildi.')});
+function editService(id){let s=db.services.find(x=>x.id===id);if(!s)return;showPage('services');fields.forEach(k=>$(k).value=s[k]??'');$('editId').value=id;$('formHeading').textContent='Servis kaydını düzenle';$('serviceForm').scrollIntoView({behavior:'smooth'})}
+function deleteService(id){if(confirm('Bu servis kaydını silmek istiyor musunuz?')){db.services=db.services.filter(x=>x.id!==id);persist()}}
+function printService(id){let s=db.services.find(x=>x.id===id);if(!s)return;let w=window.open('','_blank');if(!w){alert('Tarayıcı açılır pencereye izin vermedi.');return}w.document.write(`<!doctype html><html lang="tr"><meta charset="utf-8"><title>Servis Kabul Formu</title><body style="font:14px Arial;padding:25px"><h2>ÖNER TEKNİK SERVİS</h2><h3>SERVİS KABUL FORMU — ${esc(s.id)}</h3><hr><p><b>Kabul tarihi:</b> ${esc(s.date)}　<b>Teslim tarihi:</b> ${esc(s.delivery)}</p><p><b>Müşteri:</b> ${esc(s.customer)}　<b>Telefon:</b> ${esc(s.phone)}</p><p><b>Cihaz:</b> ${esc(s.type)} — ${esc(s.brand)} ${esc(s.model)}　<b>Seri:</b> ${esc(s.serial)}</p><p><b>Aksesuar:</b> ${esc(s.accessories)}</p><p><b>Arıza:</b> ${esc(s.fault)}</p><p><b>İlk inceleme:</b> ${esc(s.diagnosis)}</p><p><b>Yapılan işlem:</b> ${esc(s.work)}</p><p><b>Durum:</b> ${esc(s.status)}　<b>Teknisyen:</b> ${esc(s.technician)}</p><hr><p>Parça: ${money(s.parts)}　İşçilik: ${money(s.labor)}　İndirim: ${money(s.discount)}</p><h3>Genel toplam: ${money(total(s))}</h3><p>Alınan ödeme: ${money(s.paid)}　Kalan: ${money(due(s))}</p><p>Garanti: ${esc(s.warranty)} gün</p><br><p>Müşteri imza: __________________　Servis imza: __________________</p><script>window.onload=()=>window.print()<\\/script></body></html>`);w.document.close()}
+function render(){let active=db.services.filter(s=>!['Teslim edildi','Kargoya verildi'].includes(s.status));let done=db.services.filter(s=>['Tamamlandı','Teslime hazır','Teslim edildi'].includes(s.status));$('statTotal').textContent=db.services.length;$('statActive').textContent=active.length;$('statDone').textContent=done.length;$('statIncome').textContent=money(db.services.reduce((a,s)=>a+(+s.paid||0),0));$('recent').innerHTML=db.services.length?db.services.slice(0,5).map(s=>`<p><b>${esc(s.id)}</b> · ${esc(s.customer)} · ${esc(s.model)} <span class="pill">${esc(s.status)}</span></p>`).join(''):'Henüz kayıt yok.';
+let q=($('search')?.value||'').toLocaleLowerCase('tr-TR'),f=$('statusFilter')?.value||'';let list=db.services.filter(s=>(!f||s.status===f)&&[s.id,s.customer,s.phone,s.brand,s.model,s.fault].join(' ').toLocaleLowerCase('tr-TR').includes(q));$('serviceRows').innerHTML=list.map(s=>`<tr><td><b>${esc(s.id)}</b><br>${esc(s.date)}</td><td>${esc(s.customer)}<br>${esc(s.phone)}</td><td>${esc(s.type)}<br>${esc(s.brand)} ${esc(s.model)}<br>Seri: ${esc(s.serial)}</td><td><span class="pill">${esc(s.status)}</span></td><td>${money(total(s))}<br>Kalan: <b>${money(due(s))}</b></td><td class="no-print"><button class="rowbtn" onclick="editService('${s.id}')">Düzenle</button><button class="rowbtn" onclick="printService('${s.id}')">Fiş yazdır</button><button class="rowbtn del" onclick="deleteService('${s.id}')">Sil</button></td></tr>`).join('');$('serviceEmpty').classList.toggle('hidden',list.length>0);
+$('customerOptions').innerHTML=[...new Set(db.services.map(s=>s.customer).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('');
+$('partRows').innerHTML=db.parts.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>${p.qty}</td><td>${money(p.price)}</td><td>${money(p.qty*p.price)}</td><td><button class="rowbtn del" onclick="deletePart(${i})">Sil</button></td></tr>`).join('');$('partEmpty').classList.toggle('hidden',db.parts.length>0);
+let sum=db.services.reduce((a,s)=>a+total(s),0),paid=db.services.reduce((a,s)=>a+(+s.paid||0),0),balance=db.services.reduce((a,s)=>a+due(s),0);$('finTotal').textContent=money(sum);$('finPaid').textContent=money(paid);$('finDue').textContent=money(balance);$('financeRows').innerHTML=db.services.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.customer)}</td><td>${money(total(s))}</td><td>${money(s.paid)}</td><td>${money(due(s))}</td></tr>`).join('');
+$('expenseRows').innerHTML=db.expenses.map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.desc)}</td><td>${money(x.amount)}</td><td><button class="rowbtn del" onclick="deleteExpense(${i})">Sil</button></td></tr>`).join('');
+}
+function renderCustomers(){let q=($('customerSearch').value||'').toLocaleLowerCase('tr-TR');let map={};db.services.forEach(s=>{let k=s.customer||'İsimsiz';if(!map[k])map[k]={phone:s.phone,count:0,due:0};map[k].count++;map[k].due+=due(s)});let a=Object.entries(map).filter(([n,v])=>(n+' '+v.phone).toLocaleLowerCase('tr-TR').includes(q));$('customerRows').innerHTML=a.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${esc(v.phone)}</td><td>${v.count}</td><td>${money(v.due)}</td></tr>`).join('')}
+$('customerSearch').addEventListener('input',renderCustomers);
+$('partForm').addEventListener('submit',e=>{e.preventDefault();db.parts.push({name:$('partName').value,qty:Math.max(0,+$('partQty').value),price:Math.max(0,+$('partPrice').value)});$('partForm').reset();$('partQty').value=1;$('partPrice').value=0;persist()});
+function deletePart(i){if(confirm('Parça kaydı silinsin mi?')){db.parts.splice(i,1);persist()}}
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();db.expenses.unshift({type:$('expenseType').value,date:$('expenseDate').value||today(),desc:$('expenseDesc').value,amount:Math.max(0,+$('expenseAmount').value)});$('expenseForm').reset();$('expenseDate').value=today();persist()});
+function deleteExpense(i){if(confirm('Bu hareket silinsin mi?')){db.expenses.splice(i,1);persist()}}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Oner_Teknik_Servis_Yedek_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.services)||!Array.isArray(d.parts)||!Array.isArray(d.expenses))throw 0;if(confirm('Yedek mevcut kayıtların üzerine yüklensin mi? İptal: mevcut kayıtlara eklensin.'))db=d;else{db.services=[...d.services,...db.services];db.parts=[...d.parts,...db.parts];db.expenses=[...d.expenses,...db.expenses]}persist();alert('Yedek yüklendi.')}catch{alert('Yedek dosyası okunamadı.')}e.target.value=''};r.readAsText(f)}
+$('date').value=today();$('expenseDate').value=today();render();
+// Açılış animasyonu tamamlanınca ana ekranı göster.
+window.setTimeout(()=>{const splash=$('splash');if(splash)splash.classList.add('hide')},10000);
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
